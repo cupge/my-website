@@ -66,12 +66,24 @@
 #cupge-new-year .ny-drifts span:nth-child(3) { flex: 1.35; }
 #cupge-new-year.ny-paused .ny-bulb { animation-play-state: paused; }
 @media (max-width: 680px) {
-  #cupge-new-year .ny-branch { width: 65px; top: -16px; }
-  #cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { width: 88px; bottom: 0; }
-  #cupge-new-year .ny-small { width: 54px; left: 46px; }
+  #cupge-new-year .ny-branch { width: clamp(69px, 19vw, 112px); top: -13px; }
+  #cupge-new-year .ny-branch-right { right: clamp(-37px, -6vw, -29px); }
+  body:has(#cupge-new-year) .site-header { padding-right: clamp(37px, 12vw, 78px); }
+  #cupge-new-year { --ny-corner: clamp(96px, 26vw, 148px); }
+  #cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { width: var(--ny-corner); bottom: 7px; }
+  #cupge-new-year .ny-small { width: calc(var(--ny-corner) * .62); left: calc(var(--ny-corner) * .55); }
   #cupge-new-year .ny-drifts span:nth-child(n+3) { display: none; }
-  #cupge-new-year .ny-drifts { height: 23px; }
-  #cupge-new-year .ny-garland { height: 12px; }
+  #cupge-new-year .ny-drifts { height: clamp(30px, 7vw, 44px); }
+  #cupge-new-year .ny-drifts::after {
+    content: ""; position: absolute; inset: 0;
+    background: url('/assets/new-year/drifts.webp') center 35% / 110% 180% no-repeat;
+    mask-image: linear-gradient(to right, black, transparent 34% 66%, black);
+  }
+  #cupge-new-year .ny-garland { height: 17px; }
+  #cupge-new-year .ny-drifts { transform: translateZ(0); }
+}
+@media (pointer: coarse), (max-width: 680px) {
+  #cupge-new-year canvas { height: 100lvh; transform: translateZ(0); }
 }
 @media (prefers-reduced-motion: reduce) {
   #cupge-new-year .ny-bulb, #cupge-new-year .ny-halo { animation: none; }

@@ -49,16 +49,28 @@
   }
 
   .site-header {
-    padding: 12px 14px;
+    padding: 24px 16px 10px 12px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: clamp(6px, 2vw, 14px);
   }
 
-  .brand img {
-    width: 138px;
-    height: 44px;
+  .site-header .brand {
+    min-width: 0;
+    width: min(100%, 218px);
+    min-height: 0;
+    height: clamp(54px, 15vw, 72px);
+    padding: 3px;
   }
+
+  .site-header .brand img { width: 100%; height: 100%; }
+  .header-actions { gap: clamp(6px, 2vw, 12px); }
+  .language-switcher { gap: 2px; }
+  .language-switcher button { padding: 0 4px; height: 40px; min-width: clamp(30px, 9vw, 40px); font-size: 13px; }
+  .cart-toggle { min-width: clamp(46px, 12vw, 56px); min-height: 48px; padding: 0 8px; }
+  .cart-count { right: -7px; top: -6px; }
 
   .hero {
-    padding: 104px 14px 44px;
+    padding: clamp(104px, 15vw + 50px, 122px) 14px 44px;
     gap: 28px;
   }
 
@@ -130,11 +142,14 @@
   }
 
   .product-card {
-    grid-template-columns: 82px 1fr;
+    grid-template-columns: min(82px, 22vw) minmax(0, 1fr);
     padding: 16px;
   }
 
   .site-footer nav {
     flex-wrap: wrap;
   }
+
+  .section, .product-content { overflow-wrap: anywhere; }
+  .product-content .button { min-width: 0; max-width: 100%; white-space: normal; }
 }

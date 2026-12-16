@@ -35,7 +35,10 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
   function garland() {
     const svg = document.createElementNS(ns, "svg");
     svg.classList.add("ny-garland");
-    svg.setAttribute("viewBox", "0 0 1440 19");
+    const viewport = document.documentElement.clientWidth;
+    const spacing = mobile.matches ? 37 : 30;
+    const span = Math.min(1440, Math.round(viewport / spacing) * 30);
+    svg.setAttribute("viewBox", `0 0 ${span} 19`);
     svg.setAttribute("preserveAspectRatio", "none");
     svg.innerHTML = `<defs><radialGradient id="ny-light">
       <stop stop-color="white"/><stop offset=".15" stop-color="#8deaff"/>
@@ -44,27 +47,34 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
     </radialGradient></defs>`;
     const logo = document.querySelector(".site-header .brand").getBoundingClientRect();
     const cart = document.querySelector("[data-cart-open]").getBoundingClientRect();
-    const scale = 1440 / document.documentElement.clientWidth;
+    const scale = span / viewport;
     const left = logo.left * scale;
     const right = cart.right * scale;
     function wireY(x) {
+      if (mobile.matches) {
+        const edge = Math.min(x, span - x) / span;
+        const side = edge < .26;
+        const u = side ? edge / .26 : (edge - .26) / .48;
+        const sag = Math.min(47, viewport * .075);
+        return 4 + (side ? sag * .53 : sag) * 4 * u * (1 - u);
+      }
       const start = left / scale > 38 ? left : 0;
-      const end = (1440 - right) / scale > 38 ? right : 1440;
+      const end = (span - right) / scale > 38 ? right : span;
       const waves = Math.max(1, Math.round((end - start) / 120));
       const t = ((x - start) * waves / (end - start)) % 1;
-      const margin = x < left ? left : x > right ? 1440 - right : 0;
+      const margin = x < left ? left : x > right ? span - right : 0;
       const depth = Math.min(61, Math.max(0, margin / scale - 38) * .23);
       if (depth > 0) {
-        const u = (x < left ? x : 1440 - x) / margin;
+        const u = (x < left ? x : span - x) / margin;
         return 4 + 4 * depth * u * (1 - u);
       }
       return 4 + 30 * t * (1 - t);
     }
     let d = "M0 4";
-    for (let x = 5; x <= 1440; x += 5) d += ` L${x} ${wireY(x)}`;
+    for (let x = 5; x <= span; x += 5) d += ` L${x} ${wireY(x)}`;
     const wire = document.createElementNS(ns, "path");
     wire.classList.add("ny-wire"); wire.setAttribute("d", d); svg.append(wire);
-    for (let x = 15, i = 0; x < 1440; x += 30, i++) {
+    for (let x = 15, i = 0; x < span; x += 30, i++) {
       const bulb = document.createElementNS(ns, "ellipse");
       bulb.classList.add("ny-bulb");
       bulb.setAttribute("cx", x); bulb.setAttribute("cy", wireY(x) + 3);
@@ -81,8 +91,11 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
   }
   function resize() {
     if (width && width !== innerWidth) root.querySelector(".ny-garland").replaceWith(garland());
-    width = innerWidth; height = innerHeight;
-    const ratio = Math.min(devicePixelRatio || 1, 1.5);
+    // Mobile browser controls change innerHeight repeatedly during a swipe.
+    const nextHeight = canvas.clientHeight;
+    if (width === innerWidth && height === nextHeight && flakes.length) return;
+    width = innerWidth; height = nextHeight;
+    const ratio = Math.min(devicePixelRatio || 1, mobile.matches ? 1.25 : 1.5);
     canvas.width = Math.round(width * ratio); canvas.height = Math.round(height * ratio);
     ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
     const count = mobile.matches ? 48 : Math.min(190, Math.round(width * height / 6500));
