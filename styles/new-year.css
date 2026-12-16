@@ -78,7 +78,10 @@
 @media (max-width: 680px) {
   #cupge-new-year .ny-branch { width: clamp(69px, 19vw, 112px); top: -13px; }
   #cupge-new-year .ny-branch-right { right: clamp(-37px, -6vw, -29px); }
-  body:has(#cupge-new-year) .site-header { padding-right: calc(clamp(37px, 12vw, 78px) + 18px); }
+  body:has(#cupge-new-year) .site-header {
+    padding-right: calc(clamp(37px, 12vw, 78px) + 8px);
+    column-gap: calc(clamp(6px, 2vw, 14px) + 10px);
+  }
   #cupge-new-year { --ny-corner: clamp(96px, 26vw, 148px); }
   #cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { width: var(--ny-corner); bottom: 7px; }
   #cupge-new-year .ny-small { width: calc(var(--ny-corner) * .62); left: calc(var(--ny-corner) * .55); }
@@ -91,6 +94,12 @@
   }
   #cupge-new-year .ny-garland { height: 17px; }
   #cupge-new-year .ny-bottom { height: 150px; transform: translateZ(0); }
+}
+@media (max-width: 390px) {
+  body:has(#cupge-new-year) .site-header .brand {
+    width: max(84px, 96%);
+    height: clamp(48px, 14vw, 54px);
+  }
 }
 @media (pointer: coarse), (max-width: 680px) {
   #cupge-new-year canvas { height: 100lvh; transform: translateZ(0); }
