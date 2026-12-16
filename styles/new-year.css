@@ -79,8 +79,8 @@
   #cupge-new-year .ny-branch { width: clamp(69px, 19vw, 112px); top: -13px; }
   #cupge-new-year .ny-branch-right { right: clamp(-37px, -6vw, -29px); }
   body:has(#cupge-new-year) .site-header {
-    padding-right: calc(clamp(37px, 12vw, 78px) + 8px);
-    column-gap: calc(clamp(6px, 2vw, 14px) + 10px);
+    padding-right: calc(clamp(37px, 12vw, 78px) - 12px);
+    column-gap: calc(clamp(6px, 2vw, 14px) + 30px);
   }
   #cupge-new-year { --ny-corner: clamp(96px, 26vw, 148px); }
   #cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { width: var(--ny-corner); bottom: 7px; }
