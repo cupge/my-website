@@ -1,0 +1,78 @@
+/* Independent decoration: no selectors change the existing website. */
+#cupge-new-year,
+#cupge-new-year * { pointer-events: none !important; }
+#cupge-new-year {
+  position: fixed;
+  inset: 0;
+  z-index: 21; /* Above the header, below cart, toast and dialogs. */
+  overflow: hidden;
+  contain: strict;
+  user-select: none;
+  background: linear-gradient(115deg, rgba(0, 42, 114, .135), rgba(6, 61, 145, .08) 55%, rgba(0, 43, 120, .13));
+}
+#cupge-new-year canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#cupge-new-year .ny-garland { position: absolute; top: 0; left: 0; width: 100%; height: 19px; overflow: visible; }
+#cupge-new-year .ny-wire { stroke: #b9cddd; stroke-width: 1; fill: none; opacity: .8; }
+#cupge-new-year .ny-bulb {
+  fill: #d7f4ff;
+  filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 4px #23baff) drop-shadow(0 0 9px #006aff);
+  animation: ny-glow 1.8s ease-in-out infinite alternate;
+  animation-delay: var(--ny-delay);
+}
+@keyframes ny-glow {
+  0%, 23% { fill: #54caff; opacity: .88; filter: drop-shadow(0 0 4px #008aff); }
+  76%, 100% { fill: white; opacity: 1; filter: drop-shadow(0 0 4px white); }
+}
+#cupge-new-year .ny-art { position: absolute; background-repeat: no-repeat; background-size: 100% 100%; }
+#cupge-new-year .ny-branch { top: -9px; left: -16px; width: clamp(70px, 10vw, 155px); aspect-ratio: 1; background-image: url('/assets/new-year/branch.webp'); }
+#cupge-new-year .ny-branch-right { left: auto; right: -16px; transform: scaleX(-1); }
+#cupge-new-year .ny-gift { bottom: -8px; left: -12px; width: clamp(90px, 15vw, 220px); aspect-ratio: 630 / 490; background-image: url('/assets/new-year/gift.webp'); }
+#cupge-new-year .ny-baubles { bottom: -8px; right: -12px; width: clamp(90px, 15vw, 220px); aspect-ratio: 625 / 550; background-image: url('/assets/new-year/baubles.webp'); }
+#cupge-new-year .ny-halo {
+  animation: ny-pulse 1.8s ease-in-out var(--ny-delay) infinite alternate;
+}
+@keyframes ny-pulse {
+  0%, 23% { opacity: .92; filter: grayscale(0) brightness(1); }
+  50% { opacity: .52; }
+  76%, 100% { opacity: 1; filter: grayscale(1) brightness(2); }
+}
+#cupge-new-year.ny-paused .ny-halo { animation-play-state: paused; }
+#cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { bottom: 9px; }
+#cupge-new-year .ny-small {
+  left: min(9vw, 138px); width: min(10vw, 145px);
+  transform: scaleX(-1) rotate(-9deg); filter: brightness(1.12) saturate(.65);
+}
+#cupge-new-year .ny-baubles::after {
+  content: "";
+  position: absolute;
+  width: 56%;
+  aspect-ratio: 1;
+  left: -30%;
+  bottom: -8%;
+  background: url('/assets/new-year/branch.webp') center / contain no-repeat;
+  transform: scaleX(-1) rotate(-22deg);
+  pointer-events: none;
+}
+#cupge-new-year .ny-drifts {
+  bottom: 0; left: 0; width: 100%; height: clamp(42px, 6vh, 68px);
+  display: flex; overflow: hidden;
+}
+#cupge-new-year .ny-drifts span {
+  flex: 1; height: 100%; margin-inline: -1px;
+  background: url('/assets/new-year/drifts.webp') center 26% / 114% 273% no-repeat;
+}
+#cupge-new-year .ny-drifts span:nth-child(even) { transform: scaleX(-1); }
+#cupge-new-year .ny-drifts span:nth-child(2),
+#cupge-new-year .ny-drifts span:nth-child(3) { flex: 1.35; }
+#cupge-new-year.ny-paused .ny-bulb { animation-play-state: paused; }
+@media (max-width: 680px) {
+  #cupge-new-year .ny-branch { width: 65px; top: -16px; }
+  #cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { width: 88px; bottom: 0; }
+  #cupge-new-year .ny-small { width: 54px; left: 46px; }
+  #cupge-new-year .ny-drifts span:nth-child(n+3) { display: none; }
+  #cupge-new-year .ny-drifts { height: 23px; }
+  #cupge-new-year .ny-garland { height: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #cupge-new-year .ny-bulb, #cupge-new-year .ny-halo { animation: none; }
+}

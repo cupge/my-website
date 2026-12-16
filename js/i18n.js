@@ -341,6 +341,10 @@ function applyTranslations() {
 }
 
 function setLanguage(lang) {
+  if (!["ka", "ru", "en"].includes(lang)) return;
   const targetPath = lang === "ka" ? "/" : `/?lang=${lang}`;
-  window.location.href = `${targetPath}${window.location.hash}`;
+  window.history.pushState(null, "", `${targetPath}${window.location.hash}`);
+  applyTranslations();
 }
+
+window.addEventListener("popstate", applyTranslations);
