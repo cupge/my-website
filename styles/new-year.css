@@ -72,10 +72,13 @@
 #cupge-new-year .ny-drifts span:nth-child(2),
 #cupge-new-year .ny-drifts span:nth-child(3) { flex: 1.35; }
 #cupge-new-year.ny-paused .ny-bulb { animation-play-state: paused; }
+@media (680px < width <= 980px) {
+  body:has(#cupge-new-year) .site-header { padding-inline: 10vw; }
+}
 @media (max-width: 680px) {
   #cupge-new-year .ny-branch { width: clamp(69px, 19vw, 112px); top: -13px; }
   #cupge-new-year .ny-branch-right { right: clamp(-37px, -6vw, -29px); }
-  body:has(#cupge-new-year) .site-header { padding-right: calc(clamp(37px, 12vw, 78px) + 10px); }
+  body:has(#cupge-new-year) .site-header { padding-right: calc(clamp(37px, 12vw, 78px) + 18px); }
   #cupge-new-year { --ny-corner: clamp(96px, 26vw, 148px); }
   #cupge-new-year .ny-gift, #cupge-new-year .ny-baubles { width: var(--ny-corner); bottom: 7px; }
   #cupge-new-year .ny-small { width: calc(var(--ny-corner) * .62); left: calc(var(--ny-corner) * .55); }
