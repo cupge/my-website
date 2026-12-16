@@ -160,8 +160,13 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
       }
     }
     root.append(canvas, garland());
+    const bottom = document.createElement("div");
+    bottom.className = "ny-bottom";
+    root.append(bottom);
     for (const cls of ["ny-branch", "ny-branch ny-branch-right", "ny-gift", "ny-gift ny-small", "ny-baubles", "ny-drifts"]) {
-      const art = document.createElement("div"); art.className = `ny-art ${cls}`; root.append(art);
+      const art = document.createElement("div");
+      art.className = `ny-art ${cls}`;
+      (cls.startsWith("ny-branch") ? root : bottom).append(art);
       if (cls === "ny-drifts") {
         for (let i = 0; i < 4; i++) art.append(document.createElement("span"));
       }
