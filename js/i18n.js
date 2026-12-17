@@ -337,7 +337,9 @@ function applyTranslations() {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.classList.toggle("active", button.dataset.lang === lang);
   });
-  document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(buildGraph(lang, cachedProducts));
+  if (typeof buildGraph === "function") {
+    document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(buildGraph(lang, cachedProducts));
+  }
   window.dispatchEvent(new CustomEvent("cupge:language-changed"));
 }
 
