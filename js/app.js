@@ -1,4 +1,6 @@
 async function initApp() {
+  const languages = document.querySelector(".language-switcher");
+  if (languages) document.querySelector(".cart-header")?.after(languages.cloneNode(true));
   cachedProducts = await getProducts();
   applyTranslations();
   renderCatalog(cachedProducts);
@@ -44,11 +46,15 @@ async function initApp() {
   });
 
   document.querySelector("[data-cart-open]")?.addEventListener("click", () => {
+    document.querySelector(".site-toast")?.classList.remove("show");
+    document.querySelector(".cart-panel").scrollTop = 0;
     document.querySelector("[data-cart-drawer]")?.classList.add("open");
+    document.querySelector("[data-cart-close]").focus({ preventScroll: true });
   });
 
   document.querySelector("[data-cart-close]")?.addEventListener("click", () => {
     document.querySelector("[data-cart-drawer]")?.classList.remove("open");
+    document.querySelector("[data-cart-open]").focus({ preventScroll: true });
   });
 
   document.querySelector("[data-cart-clear]")?.addEventListener("click", clearCart);

@@ -1,3 +1,33 @@
+:where(a, button, input, select, textarea, summary, label, [tabindex], [role="button"]) {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:is(a, button, summary, [tabindex], [role="button"]):focus:not(:focus-visible) {
+  outline: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--gold-soft);
+  outline-offset: 2px;
+}
+
+body:has(.cart-drawer.open) {
+  overflow: hidden;
+}
+
+body:has(.cart-drawer.open) #cupge-new-year {
+  visibility: hidden;
+}
+
+.cart-panel > .language-switcher {
+  width: fit-content;
+  margin-top: 12px;
+}
+
+.cart-total[hidden], .cart-drawer.open ~ .site-toast {
+  display: none;
+}
+
 .cart-drawer {
   position: fixed;
   inset: 0;
@@ -21,6 +51,9 @@
   box-shadow: var(--shadow);
   overflow-x: hidden;
   overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 100dvh;
+  overflow-wrap: anywhere;
 }
 
 .cart-header {
@@ -46,6 +79,7 @@
 
 .cart-items {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
   margin: 24px 0;
 }
@@ -182,21 +216,71 @@
 }
 
 @media (max-width: 620px) {
+  body #cupge-new-year .ny-garland {
+    clip-path: inset(0 0 -6px);
+  }
+
   .cart-panel {
     width: 100%;
+    border: none;
+    padding: 16px 12px calc(24px + env(safe-area-inset-bottom, 0px));
+  }
+
+  .cart-header h2 {
+    font-size: 21px;
+    line-height: 1.35;
+  }
+
+  .cart-header .icon-button {
+    flex: 0 0 44px;
+    height: 44px;
+  }
+
+  .cart-items {
+    margin: 16px 0 12px;
+  }
+
+  .cart-item, .cart-total {
+    padding: 12px;
+  }
+
+  .cart-item input {
+    width: 88px;
+    min-height: 44px;
+    font-size: 16px;
+  }
+
+  .cart-total {
+    margin-bottom: 2px;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .cart-total strong, .cart-item-controls .cart-line-total {
+    white-space: normal;
+    text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .cart-total strong {
+    flex: 0 0 auto;
+    max-width: 54%;
   }
 
   .cart-item-controls {
-    grid-template-columns: 88px 1fr;
+    grid-template-columns: 108px minmax(0, 1fr);
+    gap: 10px;
   }
 
   .cart-item-controls .button {
     width: 100%;
+    min-width: 0;
+    padding-inline: 6px;
+    min-height: 44px;
   }
 
   .cart-line-total {
-    justify-self: start;
-    text-align: left;
+    justify-self: end;
   }
 
   .site-toast {
