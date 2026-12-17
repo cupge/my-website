@@ -76,7 +76,11 @@ async function initApp() {
     if (submitButton) submitButton.disabled = true;
 
     try {
-      const result = await sendOrder({ customer: formData, items: getCart(), products: cachedProducts });
+      const items = getCart();
+      const result = await sendOrder({ customer: formData, items, products: cachedProducts });
+      if (result?.ok && result.leadId && !result.responseUnreadable && !result.sheetError) {
+        window.dispatchEvent(new CustomEvent("cupge:lead", { detail: items }));
+      }
       clearCart();
       form.reset();
       const message = getOrderSuccessMessage(result);
