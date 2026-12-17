@@ -8,7 +8,7 @@ const base = path.resolve(__dirname, '..');
 const mime = { '.html':'text/html', '.js':'text/javascript', '.css':'text/css', '.json':'application/json', '.webp':'image/webp', '.png':'image/png', '.svg':'image/svg+xml' };
 const server = http.createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost');
-  const filename = path.resolve(base, '.' + decodeURIComponent(url.pathname === '/' ? '/index.html' : url.pathname));
+  const filename = path.resolve(base, '.' + decodeURIComponent(url.pathname) + (url.pathname.endsWith('/') ? 'index.html' : ''));
   if (!filename.startsWith(base + path.sep)) { res.writeHead(403).end(); return; }
   try { const bytes = await fs.readFile(filename); res.setHeader('Content-Type', mime[path.extname(filename)] || 'application/octet-stream'); res.end(bytes); }
   catch { res.writeHead(404).end(); }

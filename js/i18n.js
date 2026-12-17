@@ -346,7 +346,7 @@ function setLanguage(lang) {
   const targetPath = new URL(SEO_META[lang].canonical);
   targetPath.search = location.search;
   targetPath.searchParams.delete("lang");
-  window.history.pushState(null, "", `${targetPath}${window.location.hash}`);
+  window.history.pushState(null, "", targetPath.pathname + targetPath.search + location.hash);
   applyTranslations();
 }
 
