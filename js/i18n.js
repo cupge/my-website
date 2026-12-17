@@ -19,7 +19,7 @@ const I18N = {
     "about.p1": "CupGe არის ქაღალდის ჭიქების მწარმოებელი საქართველოში. 2021 წლიდან ვაწარმოებთ ერთჯერად ქაღალდის ჭიქებსა და ქაღალდის შეფუთვას ადგილობრივი ბიზნესებისთვის და ექსპორტისთვის.",
     "about.p2": "წარმოება აღჭურვილია თანამედროვე და მაღალმწარმოებლური დანადგარებით, მათ შორის 4-სექციური ფლექსოგრაფიული საბეჭდი მანქანით, ავტომატიზებული საჭრელი მანქანით, ფორმირების დანადგარებით და სხვა მოწყობილობებით. ეს გვაძლევს საშუალებას სწრაფად შევასრულოთ შეკვეთები და გარანტირებული ხარისხი მივაწოდოთ მომხმარებელს.",
     "about.p3": "ჩვენ მკაცრად ვაკონტროლებთ ხარისხს წარმოების ყველა ეტაპზე და ვიყენებთ მხოლოდ სერტიფიცირებულ მასალებს, რომლებიც შეესაბამება კვების ინდუსტრიის საერთაშორისო სტანდარტებს. ჩვენი საწარმოო პროცესები შეესაბამება ISO 9001:2015 სტანდარტს.",
-    "about.p4": "ჩვენი მიზანია ვიყოთ საიმედო ქაღალდის შეფუთვის მწარმოებელი და პარტნიორი კაფეებისთვის, რესტორნებისთვის, HoReCa-სთვის, დისტრიბუტორებისთვის და ბიზნესისთვის, რომელსაც სჭირდება იაფი ქაღალდის ჭიქები ხარისხის დაკარგვის გარეშე.",
+    "about.p4": "ჩვენს საწარმოში ქაღალდის ჭიქებზე ლოგოს ოთხამდე ფერით ვბეჭდავთ ფლექსოგრაფიული მეთოდით. თქვენი ბრენდით წარმოებისთვის (OEM, Private Label) ან ექსპორტისთვის მოგვწერეთ ჭიქის მოცულობა, რაოდენობა და დანიშნულების ქვეყანა.",
     "about.badgeIso": "ISO 9001:2015",
     "about.badgeIsoText": "ხარისხის მართვა",
     "about.badgeCountry": "საქართველო",
@@ -40,7 +40,7 @@ const I18N = {
     "catalog.packagingText": "კატეგორია ყუთებისთვის, sleeves, თავსახურებისთვის და ბრენდირებული შეფუთვისთვის.",
     "production.eyebrow": "CUPGE-ის წარმოება",
     "production.title": "CupGe-ის წარმოება",
-    "production.text": "წარმოების ფოტოები და ვიდეომასალა ადასტურებს CupGe-ის რეალურ საწარმოო შესაძლებლობებს და პროდუქციის წარმოების სრულ ციკლს.",
+    "production.text": "კატალოგში საბითუმო ფასი მითითებულია ერთ ყუთზე, საცალო კი ერთ ჭიქაზე. აირჩიეთ მოცულობა და ფერი, შემდეგ მიუთითეთ რაოდენობა განაცხადში.",
     "production.item1": "ქაღალდის ჭიქის ფორმირება და შეფუთვა",
     "production.item2": "ხარისხის კონტროლი ყუთებში გაგზავნამდე",
     "production.item3": "YouTube არხის მომავალი ინტეგრაცია",
@@ -112,7 +112,7 @@ const I18N = {
     "about.p1": "Мы специализируемся на массовом производстве и экспорте одноразовых бумажных стаканов и упаковки с 2021 года.",
     "about.p2": "Наше производство оснащено современными и высокопроизводительными станками, включая флексографическую 4-секционную печатную машину, автоматизированную вырубную машину, формовочные станки и другое оборудование. Это позволяет нам оперативно выполнять заказы и гарантировать высокое качество продукции.",
     "about.p3": "Мы строго контролируем качество на всех этапах производства, используя только сертифицированные материалы, соответствующие международным стандартам пищевой промышленности. Наши производственные процессы соответствуют стандарту ISO 9001:2015.",
-    "about.p4": "Наша цель - быть надежным партнером для успешного развития вашего бизнеса, предоставляя высокое качество продукции, стабильные поставки и высокий уровень сервиса.",
+    "about.p4": "Выпускаем бумажные стаканы с логотипом заказчика под его маркой (OEM и Private Label). Для печати используем флексографию до четырёх цветов. Для расчёта экспортной поставки укажите объём стакана, количество и страну назначения.",
     "about.badgeIso": "ISO 9001:2015",
     "about.badgeIsoText": "контроль качества",
     "about.badgeCountry": "Грузия",
@@ -133,7 +133,7 @@ const I18N = {
     "catalog.packagingText": "Расширяемая категория для коробок, sleeves, крышек и брендированной упаковки.",
     "production.eyebrow": "ПРОИЗВОДСТВО CUPGE",
     "production.title": "Производство CupGe",
-    "production.text": "Фотографии и видеоматериалы с производства подтверждают реальные производственные мощности CupGe и полный цикл изготовления продукции.",
+    "production.text": "В каталоге оптовая цена указана за коробку, розничная за один стакан. Выберите объём и цвет, затем укажите в заявке количество коробок или штук.",
     "production.item1": "Формирование и упаковка бумажных стаканов",
     "production.item2": "Контроль качества перед отправкой коробок",
     "production.item3": "Будущая интеграция YouTube-канала",
@@ -205,7 +205,7 @@ const I18N = {
     "about.p1": "We have specialized in mass production and export of disposable paper cups and packaging since 2021.",
     "about.p2": "Our production is equipped with modern high-performance machinery, including a 4-section flexographic printing machine, automated die-cutting equipment, cup forming machines and other production lines. This allows us to complete orders quickly and guarantee consistently high product quality.",
     "about.p3": "We strictly control quality at every stage of production and use only certified materials that meet international food industry standards. Our production processes comply with ISO 9001:2015.",
-    "about.p4": "Our goal is to be a reliable partner for the successful growth of your business by providing high product quality, stable supply and a high level of service.",
+    "about.p4": "We manufacture custom printed paper cups for OEM and private label orders. Our factory prints your logo in up to four colours using flexography. For an export quote, send us the cup size, quantity and destination country.",
     "about.badgeIso": "ISO 9001:2015",
     "about.badgeIsoText": "quality management",
     "about.badgeCountry": "Georgia",
@@ -226,7 +226,7 @@ const I18N = {
     "catalog.packagingText": "Expandable category reserved for cartons, sleeves, lids and custom branded packaging.",
     "production.eyebrow": "CUPGE PRODUCTION",
     "production.title": "CupGe Production",
-    "production.text": "Photos and videos from our factory demonstrate CupGe's real production capabilities and the complete manufacturing cycle of our products.",
+    "production.text": "Wholesale prices are per carton and retail prices are per cup. Choose a size and colour, then enter the number of cartons or individual cups in your request.",
     "production.item1": "Paper cup forming and packing process",
     "production.item2": "Quality control before carton shipment",
     "production.item3": "Future YouTube channel integration",
@@ -285,22 +285,22 @@ const SEO_META = {
     lang: "ka-GE",
     canonical: "https://cupge.com/",
     ogLocale: "ka_GE",
-    title: "CupGe | ქაღალდის ჭიქების მწარმოებელი საქართველოში",
-    description: "CupGe - ქაღალდის ჭიქების მწარმოებელი საქართველოში. ქაღალდის ჭიქების ყიდვა საბითუმოდ და საცალოდ, ხელმისაწვდომი ფასები, ბრენდირება და მიწოდება ბიზნესისთვის."
+    title: "ქაღალდის ჭიქების წარმოება ბათუმში, საქართველო | CupGe",
+    description: "CupGe ბათუმში აწარმოებს 150, 180 და 270 მლ ქაღალდის ჭიქებს. შეიძინეთ საბითუმოდ ან საცალოდ, შეუკვეთეთ ლოგოთი ბეჭდვა ან დაგვიკავშირდით ექსპორტისთვის."
   },
   ru: {
     lang: "ru",
-    canonical: "https://cupge.com/?lang=ru",
+    canonical: "https://cupge.com/ru/",
     ogLocale: "ru_RU",
-    title: "CupGe | Купить бумажные стаканы в Грузии",
-    description: "CupGe - производитель бумажных стаканов в Грузии. Купить бумажные стаканы оптом и в розницу, доступные цены, брендирование и поставки."
+    title: "Производитель бумажных стаканов в Батуми, Грузия | CupGe",
+    description: "Бумажные стаканы 150, 180 и 270 мл от производителя CupGe в Батуми. Цены за коробку и за штуку, печать логотипа и экспорт из Грузии."
   },
   en: {
     lang: "en",
-    canonical: "https://cupge.com/?lang=en",
+    canonical: "https://cupge.com/en/",
     ogLocale: "en_US",
-    title: "CupGe | Buy Paper Cups in Georgia",
-    description: "CupGe is a paper cup manufacturer in Georgia. Buy paper cups wholesale and retail with accessible prices, branding and stable supply."
+    title: "Paper cup manufacturer in Batumi, Georgia | CupGe",
+    description: "Buy 150, 180 and 270 ml paper cups directly from our factory in Batumi. Compare wholesale and retail prices, request custom printing or export from Georgia."
   }
 };
 
@@ -337,12 +337,15 @@ function applyTranslations() {
   document.querySelectorAll("[data-lang]").forEach((button) => {
     button.classList.toggle("active", button.dataset.lang === lang);
   });
+  document.querySelector('script[type="application/ld+json"]').textContent = JSON.stringify(buildGraph(lang, cachedProducts));
   window.dispatchEvent(new CustomEvent("cupge:language-changed"));
 }
 
 function setLanguage(lang) {
   if (!["ka", "ru", "en"].includes(lang)) return;
-  const targetPath = lang === "ka" ? "/" : `/?lang=${lang}`;
+  const targetPath = new URL(SEO_META[lang].canonical);
+  targetPath.search = location.search;
+  targetPath.searchParams.delete("lang");
   window.history.pushState(null, "", `${targetPath}${window.location.hash}`);
   applyTranslations();
 }

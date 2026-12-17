@@ -7,7 +7,11 @@ async function initApp() {
   await renderSocialLinks();
 
   document.querySelectorAll("[data-lang]").forEach((button) => {
-    button.addEventListener("click", () => setLanguage(button.dataset.lang));
+    button.addEventListener("click", (event) => {
+      if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      event.preventDefault();
+      setLanguage(button.dataset.lang);
+    });
   });
 
   document.querySelectorAll("[data-filter]").forEach((button) => {
