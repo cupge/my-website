@@ -75,8 +75,17 @@
 @media (680px < width <= 980px) {
   body:has(#cupge-new-year) .site-header { padding-inline: 10vw; }
 }
+body:has(#cupge-new-year) .site-footer {
+  padding-bottom: calc(158px + env(safe-area-inset-bottom, 0px));
+}
+#cupge-new-year.ny-clear .ny-bottom .ny-art:not(.ny-drifts) { visibility: hidden; }
+#cupge-new-year.ny-clear .ny-drifts { opacity: .15; }
+@media (max-width: 980px) and (orientation: landscape) {
+  #cupge-new-year .ny-bottom { transform:scaleY(.55);transform-origin:bottom; }
+}
 @media (max-width: 680px) {
   #cupge-new-year .ny-branch { width: clamp(69px, 19vw, 112px); top: -13px; }
+  body #cupge-new-year .ny-garland { clip-path: none; overflow: visible; }
   #cupge-new-year .ny-branch-right { right: clamp(-37px, -6vw, -29px); }
   body:has(#cupge-new-year) .site-header {
     padding-right: calc(clamp(37px, 12vw, 78px) - 12px);

@@ -1,7 +1,7 @@
 (() => {
   const key = "cupge-consent-v1";
   const copy = {
-    ka: ["ქუქიების პარამეტრები", "ვიყენებთ არასავალდებულო ქუქიებს ანალიტიკისთვის (Google) და რეკლამისთვის (Meta).", "დათანხმება", "უარყოფა"],
+    ka: ["ქუქი-ფაილების პარამეტრები", "არასავალდებულო ქუქიები: ანალიტიკა (Google) და რეკლამა (Meta).", "დათანხმება", "უარყოფა"],
     ru: ["Настройки cookies", "Необязательные cookies нужны для аналитики Google и рекламы Meta.", "Принять", "Отклонить"],
     en: ["Cookie settings", "Optional cookies are used for Google analytics and Meta advertising.", "Accept", "Decline"]
   };
@@ -9,20 +9,29 @@
   panel.id = "cookie-choice";
   panel.innerHTML = '<p></p><button type="button" class="button button-primary"></button><button type="button" class="button button-secondary"></button>';
   const [description, yes, no] = panel.children;
-  const settings = document.createElement("button");
-  settings.type = "button";
+  const settings = document.createElement("a");
+  settings.href = "#cookie-choice";
+  settings.setAttribute("aria-controls", panel.id);
   settings.id = "cookie-settings";
   const css = document.createElement("style");
   css.textContent = `
-    #cookie-choice:not([hidden]) { display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;padding:12px 16px;background:#171c20;border-bottom:1px solid var(--line) }
+    #cookie-choice { position:fixed;z-index:30;bottom:calc(10px + env(safe-area-inset-bottom,0px));left:0;right:0;margin:auto;
+      width:min(780px,100% - 24px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));
+      max-height:55vh;max-height:55dvh;overflow:auto;background:#171c20;border:1px solid #95763c;border-radius:8px;box-shadow:var(--shadow);padding:12px }
+    #cookie-choice:not([hidden]) { display:grid;align-items:center;gap:10px;grid-template-columns:1fr auto auto }
+    #cookie-choice[hidden], body:has(.cart-drawer.open,.order-modal.open) #cookie-choice { display:none }
     #cookie-choice p { margin:0;font-size:14px;line-height:1.45 }
     #cookie-choice button { font-size:14px;min-height:42px;min-width:0;padding:8px 14px }
-    #cookie-settings { background:none;color:var(--muted);font:inherit;font-size:14px;border:0;padding:4px;cursor:pointer;text-decoration:underline }
-    @media(max-width:600px){#cookie-choice button{flex:1;padding-inline:4px}}
+    .site-footer #cookie-settings { grid-column:1/-1;justify-self:end;color:var(--muted);font-size:14px;padding:6px 0;text-decoration:underline }
+    @media(max-width:600px) and (orientation:portrait), (max-width:480px) {
+      #cookie-choice:not([hidden]) { grid-template-columns:1fr 1fr;gap:8px }
+      #cookie-choice p { grid-column:1/-1 }
+      #cookie-choice button { padding-inline:4px }
+    }
   `;
   document.head.append(css);
-  document.querySelector(".site-footer nav").append(settings);
-  document.querySelector("main").prepend(panel);
+  document.querySelector(".site-footer").append(settings);
+  document.body.append(panel);
   function translate() {
     [settings.textContent, description.textContent, yes.textContent, no.textContent] = copy[getCurrentLang()] || copy.ka;
   }
@@ -31,9 +40,9 @@
   let choice;
   try { choice = localStorage.getItem(key); } catch {}
   panel.hidden = choice === "yes" || choice === "no";
-  settings.onclick = () => {
+  settings.onclick = event => {
+    event.preventDefault();
     panel.hidden = false;
-    panel.scrollIntoView({ block: "center" });
     yes.focus({preventScroll:true});
   };
   function choose(value) {

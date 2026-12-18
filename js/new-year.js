@@ -89,7 +89,18 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
     }
     return svg;
   }
+  function clearControls() {
+    const edge = innerHeight - Math.min(160, innerHeight * .3);
+    const controls = document.querySelectorAll("main :is(a,button,input,textarea,video),footer :is(a,button)");
+    root.classList.toggle("ny-clear", Array.from(controls).some(el => {
+      const box = el.getBoundingClientRect();
+      return box.bottom > edge && box.top < innerHeight &&
+        (box.left < 160 || box.right > innerWidth - 160);
+    }));
+  }
+
   function resize() {
+    clearControls();
     if (width && width !== innerWidth) root.querySelector(".ny-garland").replaceWith(garland());
     // Mobile browser controls change innerHeight repeatedly during a swipe.
     const nextHeight = canvas.clientHeight;
@@ -173,6 +184,7 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
     }
     document.body.append(root);
     addEventListener("resize", resize);
+    addEventListener("scroll", clearControls, {passive:true});
     document.addEventListener("visibilitychange", sync);
     motion.addEventListener("change", sync);
     resize(); sync();
@@ -180,6 +192,7 @@ window.NEW_YEAR_EFFECTS_ENABLED = true;
   function stop() {
     cancelAnimationFrame(frame); frame = 0;
     removeEventListener("resize", resize);
+    removeEventListener("scroll", clearControls);
     document.removeEventListener("visibilitychange", sync);
     motion.removeEventListener("change", sync);
     root?.remove(); root = canvas = ctx = null; flakes = []; stars = [];
