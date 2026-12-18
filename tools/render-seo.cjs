@@ -11,7 +11,8 @@ const urls = [];
 for (const lang of ["ka", "ru", "en"]) {
   context.lang = lang;
   const [meta, tr, graph] = vm.runInContext("[SEO_META[lang], I18N[lang], buildGraph(lang, products)]", context);
-  urls.push(meta.canonical);
+  const factory = new URL("production.html", meta.canonical);
+  urls.push(meta.canonical, factory.href);
   const table = products.map(p => {
     const name = tr["product." + p.group] + " " + p.volume + " ml";
     return "          <article class=\"product-card\"><div><h3>" + escape(name) + "</h3><p>" +
@@ -20,6 +21,7 @@ for (const lang of ["ka", "ru", "en"]) {
       "</p></div></article>";
   }).join("\n");
   const html = template.replace(/<html lang="[^"]+">/, '<html lang="' + meta.lang + '">')
+    .replace(/(class="production-more" href=")[^"]+/, "$1" + factory.pathname)
     .replace(/<title>.*?<\/title>/, "<title>" + escape(meta.title) + "</title>")
     .replace(/<link rel="canonical" href="[^"]+">/, '<link rel="canonical" href="' + meta.canonical + '">')
     .replace(/(<meta (?:name|property)="(?:og:)?(description|locale|title|url)" content=")[^"]*/g,

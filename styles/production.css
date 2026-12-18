@@ -1,3 +1,12 @@
+.production-more {
+  grid-column: -2 / -1;
+  justify-self: center;
+  margin-top: -16px;
+  color: var(--gold-soft);
+  font-size: 15px;
+  text-underline-offset: 4px;
+}
+
 .production-section {
   display: grid;
   grid-template-columns: 0.85fr 1.15fr;

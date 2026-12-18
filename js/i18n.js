@@ -46,6 +46,7 @@ const I18N = {
     "production.item3": "YouTube არხის მომავალი ინტეგრაცია",
     "production.photos": "📸 ფოტოები",
     "production.videos": "🎥 ვიდეოები",
+    "production.more": "მეტი წარმოების შესახებ",
     "production.youtube": "▶️ YouTube არხი",
     "production.preview": "წარმოების ვიდეოს პრევიუ",
     "contacts.eyebrow": "კონტაქტები",
@@ -139,6 +140,7 @@ const I18N = {
     "production.item3": "Будущая интеграция YouTube-канала",
     "production.photos": "📸 ФОТО",
     "production.videos": "🎥 ВИДЕО",
+    "production.more": "Подробнее о производстве",
     "production.youtube": "▶️ YouTube-КАНАЛ",
     "production.preview": "Превью видео производства",
     "contacts.eyebrow": "Контакты",
@@ -232,6 +234,7 @@ const I18N = {
     "production.item3": "Future YouTube channel integration",
     "production.photos": "📸 PHOTOS",
     "production.videos": "🎥 VIDEOS",
+    "production.more": "More about our production",
     "production.youtube": "▶️ YouTube CHANNEL",
     "production.preview": "Production video preview",
     "contacts.eyebrow": "Contacts",
@@ -324,6 +327,7 @@ function applyTranslations() {
   const lang = getCurrentLang();
   const meta = SEO_META[lang] || SEO_META.ka;
   document.documentElement.lang = meta.lang;
+  document.querySelector(".production-more")?.setAttribute("href", new URL("production.html", meta.canonical).pathname);
   document.title = meta.title;
   document.querySelector("meta[name='description']")?.setAttribute("content", meta.description);
   document.querySelector("meta[property='og:title']")?.setAttribute("content", meta.title);
