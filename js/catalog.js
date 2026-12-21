@@ -46,8 +46,11 @@ function renderCatalog(products) {
     const [color, darkColor, logoColor] = cupColors[product.group];
     return `
       <article class="product-card" style="--cup-color: ${color}; --cup-color-dark: ${darkColor}; --cup-logo: ${logoColor}">
-        <div class="product-visual" aria-hidden="true">
-          <img src="${cupImages[product.group]}" alt="${getProductImageAlt(product)}" loading="lazy">
+        <div style="min-width:0">
+          <div class="product-visual" aria-hidden="true">
+            <img src="${cupImages[product.group]}" alt="${getProductImageAlt(product)}" loading="lazy">
+          </div>
+          <span class="stock-status" data-stock="${product.availability}">${t("stock." + product.availability)}</span>
         </div>
         <div class="product-content">
           <h3>${getProductName(product)}</h3>

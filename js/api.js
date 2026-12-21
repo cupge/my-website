@@ -2,7 +2,7 @@
 const CRM_ENDPOINT = "https://script.google.com/macros/s/AKfycbxkda-_6SmL2hntkPS7InpllPbVoQTgxwzlZwpHonJ2TVctyLw8w365WGDZDibY92U_/exec";
 
 async function getProducts() {
-  const response = await fetch("/data/products.json?v=20260612-retail-prices");
+  const response = await fetch("/data/products.json?v=stock1");
   return response.json();
 }
 

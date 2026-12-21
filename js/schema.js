@@ -23,6 +23,7 @@ function buildGraph(lang, products) {
       if (!(amount > 0 && Number.isFinite(amount))) continue;
       const offer = ref(p.id + "-" + mode);
       graph.push({ "@type": "Offer", ...offer, name: name + " · " + tr["catalog." + mode],
+        availability: "https://schema.org/" + p.availability,
         seller: company, itemOffered: id, url: url + "#catalog", price: amount, priceCurrency: "GEL",
         includesObject: { "@type": "TypeAndQuantityNode", typeOfGood: id, amountOfThisGood: count, unitCode: "H87" } });
       variants.push(offer);

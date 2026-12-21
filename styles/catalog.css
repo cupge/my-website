@@ -90,6 +90,18 @@
   box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16);
 }
 
+.stock-status {
+  display: block;
+  margin-top: 9px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--gold-soft);
+}
+
+.stock-status[data-stock="InStock"] { color: #80d9a5; }
+
 .product-visual {
   height: 112px;
   border-radius: 6px;

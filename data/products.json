@@ -1,6 +1,7 @@
 [
   {
     "id": "white-150",
+    "availability": "InStock",
     "category": "cups",
     "group": "white",
     "volume": 150,
@@ -16,6 +17,7 @@
   },
   {
     "id": "white-180",
+    "availability": "InStock",
     "category": "cups",
     "group": "white",
     "volume": 180,
@@ -31,6 +33,7 @@
   },
   {
     "id": "white-270",
+    "availability": "InStock",
     "category": "cups",
     "group": "white",
     "volume": 270,
@@ -46,6 +49,7 @@
   },
   {
     "id": "kraft-150",
+    "availability": "InStock",
     "category": "cups",
     "group": "kraft",
     "volume": 150,
@@ -61,6 +65,7 @@
   },
   {
     "id": "kraft-180",
+    "availability": "InStock",
     "category": "cups",
     "group": "kraft",
     "volume": 180,
@@ -76,6 +81,7 @@
   },
   {
     "id": "kraft-270",
+    "availability": "InStock",
     "category": "cups",
     "group": "kraft",
     "volume": 270,
@@ -91,6 +97,7 @@
   },
   {
     "id": "black-150",
+    "availability": "BackOrder",
     "category": "cups",
     "group": "black",
     "volume": 150,
@@ -106,6 +113,7 @@
   },
   {
     "id": "black-180",
+    "availability": "BackOrder",
     "category": "cups",
     "group": "black",
     "volume": 180,
@@ -121,6 +129,7 @@
   },
   {
     "id": "black-270",
+    "availability": "BackOrder",
     "category": "cups",
     "group": "black",
     "volume": 270,
@@ -136,6 +145,7 @@
   },
   {
     "id": "colored-150",
+    "availability": "InStock",
     "category": "cups",
     "group": "colored",
     "volume": 150,
@@ -151,6 +161,7 @@
   },
   {
     "id": "colored-180",
+    "availability": "InStock",
     "category": "cups",
     "group": "colored",
     "volume": 180,
@@ -166,6 +177,7 @@
   },
   {
     "id": "colored-270",
+    "availability": "InStock",
     "category": "cups",
     "group": "colored",
     "volume": 270,

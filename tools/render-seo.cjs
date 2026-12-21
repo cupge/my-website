@@ -14,8 +14,10 @@ for (const lang of ["ka", "ru", "en"]) {
   const factory = new URL("production.html", meta.canonical);
   urls.push(meta.canonical, factory.href);
   const table = products.map(p => {
+    if (!["InStock", "BackOrder"].includes(p.availability)) throw new Error("Invalid availability: " + p.id);
     const name = tr["product." + p.group] + " " + p.volume + " ml";
     return "          <article class=\"product-card\"><div><h3>" + escape(name) + "</h3><p>" +
+      '<span class="stock-status" data-stock="' + p.availability + '">' + escape(tr["stock." + p.availability]) + '</span>' +
       escape(tr["spec.cartonPrice"] + " (" + p.cartonQuantity + "): " + p.cartonPrice + " " + tr["currency.gel"]) +
       "</p><p>" + escape(tr["spec.unitPrice"] + ": " + (p.unitPrice ? p.unitPrice + " " + tr["currency.gel"] : tr["price.onRequest"])) +
       "</p></div></article>";
